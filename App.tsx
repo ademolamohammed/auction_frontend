@@ -1,28 +1,34 @@
-/**
- * Sample React Native App
- * https://github.com/facebook/react-native
- *
- * @format
- */
+// App.js
+import React from 'react';
+import { NavigationContainer } from '@react-navigation/native';
+import { createNativeStackNavigator } from '@react-navigation/native-stack';
+import BottomNavigation from './src/navigation/bottomNavigation';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
+import Login from './src/screens/auth/login/Login';
+import ItemDetailedView from './src/screens/home/itemDetailedView/ItemDetailedView';
+import Profile from './src/screens/profile/Profile';
+import ViewAll from './src/screens/viewAll/ViewAll';
 
-import { NewAppScreen } from '@react-native/new-app-screen';
-import { StatusBar, StyleSheet, useColorScheme, View } from 'react-native';
+const Stack = createNativeStackNavigator();
 
 function App() {
-  const isDarkMode = useColorScheme() === 'dark';
-
   return (
-    <View style={styles.container}>
-      <StatusBar barStyle={isDarkMode ? 'light-content' : 'dark-content'} />
-      <NewAppScreen templateFileName="App.tsx" />
-    </View>
+    <SafeAreaProvider>
+      <NavigationContainer>
+        <Stack.Navigator
+          initialRouteName="Login"
+          screenOptions={{
+            headerShown: false,
+          }}
+        >
+          <Stack.Screen name="Dashboard" component={BottomNavigation} />
+          <Stack.Screen name="Login" component={Login} />
+          <Stack.Screen name="ItemDetailedView" component={ItemDetailedView} />
+          <Stack.Screen name="ViewAll" component={ViewAll} />
+        </Stack.Navigator>
+      </NavigationContainer>
+    </SafeAreaProvider>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-  },
-});
 
 export default App;
